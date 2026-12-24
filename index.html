@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The personal website of Your Name, a student interested in technology and data.">
+  <title>ADRIP55 — Personal Website</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f7f8fc;
+      --surface: #fff;
+      --text: #20243a;
+      --muted: #626a80;
+      --accent: #5b5bd6;
+      --border: #e7e9f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 16px/1.7 Arial, sans-serif;
+    }
+
+    a { color: var(--accent); }
+
+    .container {
+      width: min(900px, 100% - 40px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    main { padding: 64px 0; }
+
+    .hero {
+      padding: 44px;
+      background: linear-gradient(135deg, #eeedff, #fff);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+
+    .intro {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 11px 18px;
+      background: var(--accent);
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    section { padding-top: 52px; }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+    }
+
+    .section-copy { color: var(--muted); }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 900px); }
+      nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 14px; }
+      main { padding: 32px 0; }
+      .hero { padding: 28px 22px; }
+      section { padding-top: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#">Your Name</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="intro-title">
+      <p class="eyebrow">Student · Curious mind · Future builder</p>
+      <h1 id="intro-title">Hi, I'm Your Name.</h1>
+      <p class="intro">
+        I'm a student interested in technology and data. I enjoy learning how
+        things work and building projects that solve real problems.
+      </p>
+      <a class="button" href="#projects">Explore my work</a>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p class="section-copy">
+        Write a few sentences about yourself here: what you're studying, what
+        you're curious about, and what you'd like to create next.
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="card">
+          <h3>Project One</h3>
+          <p>Describe a class or personal project and what you learned from it.</p>
+        </article>
+        <article class="card">
+          <h3>Project Two</h3>
+          <p>Add another project, experiment, or skill you’re developing.</p>
+        </article>
+        <article class="card">
+          <h3>Project Three</h3>
+          <p>Share something you’re proud of, even if it’s still in progress.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Get in touch</h2>
+      <p class="section-copy">
+        I’d love to connect. Find me on
+        <a href="https://github.com/your-username">GitHub</a>
+        or email me at <a href="mailto:you@example.com">you@example.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Your Name. Made with care.</div>
+  </footer>
+</body>
+</html>
