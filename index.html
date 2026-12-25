@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The personal website of Howard Ngo, a Computer Science student at California State University, Los Angeles.">
-  <title>Howard Ngo — Personal Website</title>
+  <meta name="description" content="Howard Ngo is a Computer Science student at California State University, Los Angeles, interested in data engineering and analytics.">
+  <title>Howard Ngo | Data Engineering Portfolio</title>
+
   <style>
     :root {
       color-scheme: light;
@@ -16,8 +17,13 @@
       --border: #e7e9f2;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -26,10 +32,12 @@
       font: 16px/1.7 Arial, sans-serif;
     }
 
-    a { color: var(--accent); }
+    a {
+      color: var(--accent);
+    }
 
     .container {
-      width: min(900px, 100% - 40px);
+      width: min(900px, calc(100% - 40px));
       margin: 0 auto;
     }
 
@@ -63,9 +71,13 @@
       text-decoration: none;
     }
 
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
-    main { padding: 64px 0; }
+    main {
+      padding: 64px 0;
+    }
 
     .hero {
       padding: 44px;
@@ -106,7 +118,13 @@
       text-decoration: none;
     }
 
-    section { padding-top: 52px; }
+    .button:hover {
+      background: #4747b8;
+    }
+
+    section {
+      padding-top: 52px;
+    }
 
     h2 {
       margin: 0 0 16px;
@@ -114,7 +132,9 @@
       letter-spacing: -0.03em;
     }
 
-    .section-copy { color: var(--muted); }
+    .section-copy {
+      color: var(--muted);
+    }
 
     .projects {
       display: grid;
@@ -129,8 +149,23 @@
       border-radius: 16px;
     }
 
-    .card h3 { margin: 0 0 8px; }
-    .card p { margin: 0; color: var(--muted); }
+    .card h3 {
+      margin: 0 0 8px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .card a {
+      font-weight: 700;
+    }
+
+    .focus-list {
+      padding-left: 22px;
+      color: var(--muted);
+    }
 
     footer {
       padding: 24px 0;
@@ -140,22 +175,43 @@
     }
 
     @media (max-width: 600px) {
-      .container { width: min(100% - 28px, 900px); }
-      nav { align-items: flex-start; flex-direction: column; }
-      .nav-links { gap: 14px; }
-      main { padding: 32px 0; }
-      .hero { padding: 28px 22px; }
-      section { padding-top: 38px; }
+      .container {
+        width: min(900px, calc(100% - 28px));
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      main {
+        padding: 32px 0;
+      }
+
+      .hero {
+        padding: 28px 22px;
+      }
+
+      section {
+        padding-top: 38px;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
     <nav class="container" aria-label="Main navigation">
       <a class="logo" href="#">Howard Ngo</a>
+
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#focus">Focus</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -163,65 +219,96 @@
 
   <main class="container">
     <section class="hero" aria-labelledby="intro-title">
-      <p class="eyebrow">Computer Science Student · Aspiring Data Scientist</p>
-      <h1 id="intro-title">Hi, I'm Howard.</h1>
+      <p class="eyebrow">Computer Science Student · Interested in Data Engineering</p>
+      <h1 id="intro-title">Hi, I'm Howard Ngo.</h1>
+
       <p class="intro">
         I'm pursuing a bachelor's degree in Computer Science at California State
-        University, Los Angeles. I'm interested in technology, data, and building
-        projects that help solve real problems.
+        University, Los Angeles. I use Python and Jupyter in my coursework to
+        explore data, build models, and evaluate results. I'm interested in
+        making data reliable and useful.
       </p>
+
       <a class="button" href="#projects">Explore my work</a>
     </section>
 
     <section id="about">
       <h2>About Me</h2>
+
       <p class="section-copy">
-        I'm a Computer Science student at California State University, Los Angeles.
-        Through my coursework, I've been learning about programming, data, and
-        software design. I enjoy building projects and learning how technology evolves. All projects listed below can e found on my Git.
+        I'm building my skills through programming and data-focused coursework.
+        I'm especially interested in SQL, relational databases, data quality,
+        and how data pipelines help teams work with information. I also value
+        clear communication and teamwork when working on shared projects.
       </p>
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>Data and Technical Projects</h2>
+
       <div class="projects">
         <article class="card">
-          <h3>Machine Learning Coursework</h3>
+          <h3>Cancer Diagnosis Classification</h3>
           <p>
-            Used Python and Jupyter notebooks to explore datasets, build
-            classification and regression models, and compare results.
+            Used Python and Jupyter to practice Random Forest and manually
+            implemented bagging, then compared model results with ROC curves
+            and AUC.
           </p>
+          <a href="https://github.com/ADrip55/ADrip55.github.io/blob/main/Question1_Cancer_Diagnosis.ipynb">
+            View the notebook
+          </a>
+        </article>
+
+        <article class="card">
+          <h3>Heart Disease Classification</h3>
+          <p>
+            Used a heart disease dataset for a classification project and
+            practiced evaluating model predictions.
+          </p>
+          <a href="https://github.com/ADrip55/ADrip55.github.io/blob/main/Question2_Heart_Disease.ipynb">
+            View the notebook
+          </a>
         </article>
 
         <article class="card">
           <h3>Arduino Projects</h3>
           <p>
-            Created Arduino programs involving LEDs, buttons, sensors, and
-            simple games.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Human-Centered Computing</h3>
-          <p>
-            Worked with classmates on course assignments and a final presentation,
-            helping the group keep its work moving when responsibilities changed.
+            Programmed Arduino projects with buttons, LEDs, and sensors,
+            building experience with debugging and step-by-step problem solving.
           </p>
         </article>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>Get in touch</h2>
+    <section id="focus">
+      <h2>Areas I'm Interested in</h2>
+
       <p class="section-copy">
-        Find me on
+        I'm interested in learning more about the tools and ideas used to build
+        dependable data systems.
+      </p>
+
+      <ul class="focus-list">
+        <li>Python programming and working with datasets</li>
+        <li>SQL and relational database concepts</li>
+        <li>Data quality and validation</li>
+        <li>Data pipelines and data modeling</li>
+        <li>Teamwork and clear technical communication</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Get in Touch</h2>
+
+      <p class="section-copy">
+        You can find my projects and code on
         <a href="https://github.com/ADrip55">GitHub</a>.
       </p>
     </section>
   </main>
 
   <footer>
-    <div class="container">© 2026 Howard Ngo. Made with care.</div>
+    <div class="container">© 2026 Howard Ngo</div>
   </footer>
 </body>
 </html>
