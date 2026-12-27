@@ -23,6 +23,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
     }
 
     body {
@@ -41,12 +42,19 @@
       margin: 0 auto;
     }
 
-    header {
-      padding: 22px 0;
+    .site-header {
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      right: 0;
+      left: 0;
+      padding: 16px 0;
+      background: rgb(247 248 252 / 92%);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
     }
 
-    nav {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -59,24 +67,23 @@
       text-decoration: none;
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
-
-    .nav-links a {
+    .header-label {
       color: var(--muted);
-      font-size: 0.95rem;
-      text-decoration: none;
+      font-size: 0.9rem;
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
+    .page-section {
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      align-items: center;
+      padding: 140px 0 120px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
 
-    main {
-      padding: 64px 0;
+    .section-inner {
+      width: 100%;
     }
 
     .hero {
@@ -102,7 +109,7 @@
     }
 
     .intro {
-      max-width: 600px;
+      max-width: 650px;
       color: var(--muted);
       font-size: 1.15rem;
     }
@@ -122,13 +129,9 @@
       background: #4747b8;
     }
 
-    section {
-      padding-top: 52px;
-    }
-
     h2 {
       margin: 0 0 16px;
-      font-size: 1.7rem;
+      font-size: 1.9rem;
       letter-spacing: -0.03em;
     }
 
@@ -147,6 +150,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
+      box-shadow: 0 8px 30px rgb(32 36 58 / 5%);
     }
 
     .card h3 {
@@ -162,14 +166,83 @@
       font-weight: 700;
     }
 
+    .status {
+      display: inline-block;
+      margin-top: 8px !important;
+      padding: 4px 10px;
+      background: #eeedff;
+      border-radius: 999px;
+      color: var(--accent) !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
     .focus-list {
       padding-left: 22px;
       color: var(--muted);
     }
 
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .context-nav {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      display: flex;
+      width: min(900px, calc(100% - 28px));
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      transform: translateX(-50%);
+    }
+
+    .context-nav-top {
+      top: 76px;
+    }
+
+    .context-nav-bottom {
+      bottom: 20px;
+    }
+
+    .context-nav[hidden] {
+      display: none;
+    }
+
+    .context-link {
+      padding: 9px 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 5px 18px rgb(32 36 58 / 10%);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .context-link:hover,
+    .context-link:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
     footer {
-      padding: 24px 0;
-      border-top: 1px solid var(--border);
+      margin-top: 40px;
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -179,174 +252,256 @@
         width: min(900px, calc(100% - 28px));
       }
 
-      nav {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-links {
-        gap: 14px;
-      }
-
-      main {
-        padding: 32px 0;
+      .page-section {
+        padding: 135px 0 110px;
       }
 
       .hero {
         padding: 28px 22px;
       }
 
-      section {
-        padding-top: 38px;
+      .header-label {
+        font-size: 0.8rem;
+      }
+
+      .context-nav-top {
+        top: 68px;
+      }
+
+      .context-link {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <nav class="container" aria-label="Main navigation">
-      <a class="logo" href="#">Howard Ngo</a>
-
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#current-work">Ongoing</a>
-        <a href="#focus">Focus</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#about">Howard Ngo</a>
+      <span class="header-label">Data Engineering Portfolio</span>
+    </div>
   </header>
 
-  <main class="container">
-    <section class="hero" aria-labelledby="intro-title">
-      <p class="eyebrow">California State University of Los Angeles</p>
-      <h1 id="intro-title">Welcome</h1>
+  <nav
+    id="previous-nav"
+    class="context-nav context-nav-top"
+    aria-label="Previous sections">
+  </nav>
 
-      <p class="intro">
-        My name is Howard Ngo and I am currently pursuing a Bachelor's degree in Computer Science at California State
-        University, Los Angeles. I am familiar with Python, C++, and Jupyter in my coursework to
-        explore data, build models, and evaluate results. I'm interested in
-        making data reliable and useful.
-      </p>
+  <nav
+    id="next-nav"
+    class="context-nav context-nav-bottom"
+    aria-label="Upcoming sections">
+  </nav>
 
-      <a class="button" href="#projects">Explore my work</a>
+  <main>
+    <section class="page-section" id="about" data-nav="About">
+      <div class="container section-inner">
+        <div class="hero">
+          <p class="eyebrow">California State University, Los Angeles</p>
+          <h1>Welcome</h1>
+
+          <p class="intro">
+            My name is Howard Ngo, and I am pursuing a bachelor's degree in
+            Computer Science at California State University, Los Angeles.
+            My coursework has given me experience with Python, C++, and Jupyter
+            notebooks. I enjoy exploring data, building models, and learning
+            how to make information reliable and useful.
+          </p>
+
+          <a class="button" href="#projects">Explore my work</a>
+        </div>
+      </div>
     </section>
 
-    <section id="about">
-      <h2>About Me</h2>
+    <section class="page-section" id="projects" data-nav="Projects">
+      <div class="container section-inner">
+        <h2>Projects</h2>
 
-      <p class="section-copy">
-        I am building my skills through programming and data-focused coursework.
-        I am especially interested in SQL, relational databases, data quality,
-        and how data pipelines help teams work with information. I also value
-        clear communication and teamwork when working on shared projects.
-      </p>
+        <div class="projects">
+          <article class="card">
+            <h3>Cancer Diagnosis Classification</h3>
+            <p>
+              Used Python, pandas, and scikit-learn with nine numerical features.
+              Compared a Decision Tree, a manually built 19-tree bagging
+              classifier, and a Random Forest, then evaluated their accuracy.
+            </p>
+            <a
+              href="https://github.com/ADrip55/ADrip55.github.io/blob/main/cancerdata.ipynb"
+              target="_blank"
+              rel="noopener noreferrer">
+              View the Jupyter notebook
+            </a>
+          </article>
+
+          <article class="card">
+            <h3>Diabetes Health Indicators</h3>
+            <p>
+              Explored diabetes health indicator data in a Python Jupyter
+              notebook.
+            </p>
+            <a
+              href="https://github.com/ADrip55/ADrip55.github.io/blob/main/Diabetes_Health_Indicators_Dataset.ipynb"
+              target="_blank"
+              rel="noopener noreferrer">
+              View the Jupyter notebook
+            </a>
+          </article>
+
+          <article class="card">
+            <h3>Colab Notebook Project</h3>
+            <p>
+              A Python notebook project hosted in Google Colab. Open it to view
+              its code and project details.
+            </p>
+            <a
+              href="https://colab.research.google.com/drive/1P75hnTeBbMXOrKlipHcqwYyeXm-haeXx"
+              target="_blank"
+              rel="noopener noreferrer">
+              View the notebook in Colab
+            </a>
+          </article>
+
+          <article class="card">
+            <h3>JCOD Data Integration Prototype</h3>
+            <p>
+              Working with a team to design a data integration prototype for
+              the JCOD Care Management System. The project documents how
+              Dataverse, Power Automate, and Azure Functions could move referral
+              information between system components.
+            </p>
+            <p class="status">In progress</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-<section id="projects">
-  <h2>Data and Technical Projects</h2>
+    <section class="page-section" id="focus" data-nav="Focus">
+      <div class="container section-inner">
+        <h2>Interests</h2>
 
-  <div class="projects">
-    <article class="card">
-      <h3>Cancer Diagnosis Classification</h3>
-      <p>
-        Used Python, pandas, and scikit-learn with nine numerical features.
-        Compared a Decision Tree, a manually built 19-tree bagging classifier,
-        and a Random Forest, then evaluated their accuracy.
-      </p>
-      <a
-        href="https://github.com/ADrip55/ADrip55.github.io/blob/main/cancerdata.ipynb"
-        target="_blank"
-        rel="noopener noreferrer">
-        View the Jupyter notebook
-      </a>
-    </article>
+        <p class="section-copy">
+          My interests include learning more about the tools and ideas used to
+          build dependable data systems.
+        </p>
 
-    <article class="card">
-      <h3>Diabetes Health Indicators</h3>
-      <p>
-        Explored diabetes health indicator data in a Python Jupyter notebook.
-      </p>
-      <a
-        href="https://github.com/ADrip55/ADrip55.github.io/blob/main/Diabetes_Health_Indicators_Dataset.ipynb"
-        target="_blank"
-        rel="noopener noreferrer">
-        View the Jupyter notebook
-      </a>
-    </article>
-
-    <article class="card">
-      <h3>Colab Notebook Project</h3>
-      <p>
-        A Python notebook project hosted in Google Colab. Open it to view its
-        code and project details.
-      </p>
-      <a
-        href="https://colab.research.google.com/drive/1P75hnTeBbMXOrKlipHcqwYyeXm-haeXx"
-        target="_blank"
-        rel="noopener noreferrer">
-        View the notebook in Colab
-      </a>
-    </article>
-  </div>
-</section>
-
-<section id="current-work">
-  <h2>Currently Working On</h2>
-
-  <article class="card">
-    <h3>JCOD Data Integration Prototype</h3>
-    <p>
-      Working with a team to design a data integration prototype for the
-      JCOD Care Management System. The project documents how Dataverse,
-      Power Automate, and Azure Functions could move referral information
-      between system components.
-    </p>
-    <p class="status">Status: In progress</p>
-  </article>
-</section>
-
-    <section id="focus">
-      <h2>Interests</h2>
-
-      <p class="section-copy">
-        My interests include learning more about the tools and ideas used to build
-        dependable and advanced data systems.
-      </p>
-
-      <ul class="focus-list">
-        <li>Python programming and working with datasets</li>
-        <li>SQL</li>
-        <li>Relational database concepts</li>
-        <li>Data quality</li>
-        <li>Data Validaion</li>
-        <li>Data pipelines</li> 
-        <li>Data modeling</li>
-        <li>Teamwork</li>
-        <li>Jupyter</li>
-        <li>C++ programming</li>
-        <li>Some experience with Docker and Kafka</li>
-      </ul>
+        <ul class="focus-list">
+          <li>Python programming and working with datasets</li>
+          <li>SQL</li>
+          <li>Relational database concepts</li>
+          <li>Data quality</li>
+          <li>Data validation</li>
+          <li>Data pipelines</li>
+          <li>Data modeling</li>
+          <li>Teamwork</li>
+          <li>Jupyter</li>
+          <li>C++ programming</li>
+          <li>Some experience with Docker and Kafka</li>
+        </ul>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Get in Touch</h2>
-      <a
-        href="https://www.linkedin.com/in/howard-ngo-040465458/"
-        target="_blank"
-        rel="noopener noreferrer">
-        LinkedIn
-       </a>
-      <p class="section-copy">
-        You can find my projects
-        <a href="https://github.com/ADrip55">GitHub</a>.
-      </p>
+    <section class="page-section" id="contact" data-nav="Contact">
+      <div class="container section-inner">
+        <h2>Get in Touch</h2>
+
+        <p class="section-copy">
+          Connect with me or explore my work:
+        </p>
+
+        <div class="contact-links">
+          <a
+            class="contact-link"
+            href="https://www.linkedin.com/in/howard-ngo-040465458/"
+            target="_blank"
+            rel="noopener noreferrer">
+            LinkedIn
+          </a>
+
+          <a
+            class="contact-link"
+            href="https://github.com/ADrip55"
+            target="_blank"
+            rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+
+        <footer>
+          <p>© 2026 Howard Ngo</p>
+        </footer>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">© 2026 Howard Ngo</div>
-  </footer>
+  <script>
+    const sections = Array.from(
+      document.querySelectorAll(".page-section")
+    );
+
+    const previousNav = document.getElementById("previous-nav");
+    const nextNav = document.getElementById("next-nav");
+
+    function makeSectionLink(section) {
+      const link = document.createElement("a");
+      link.className = "context-link";
+      link.href = `#${section.id}`;
+      link.textContent = section.dataset.nav;
+      return link;
+    }
+
+    function showSectionLinks(currentSection) {
+      const currentIndex = sections.indexOf(currentSection);
+
+      previousNav.replaceChildren(
+        ...sections.slice(0, currentIndex).map(makeSectionLink)
+      );
+
+      nextNav.replaceChildren(
+        ...sections.slice(currentIndex + 1).map(makeSectionLink)
+      );
+
+      previousNav.hidden = currentIndex === 0;
+      nextNav.hidden = currentIndex === sections.length - 1;
+    }
+
+    const visibleSections = new Map();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleSections.set(
+            entry.target,
+            entry.isIntersecting ? entry.intersectionRatio : 0
+          );
+        }
+
+        const mostVisibleSection = sections
+          .map((section) => ({
+            section,
+            ratio: visibleSections.get(section) || 0
+          }))
+          .sort((a, b) => b.ratio - a.ratio)[0];
+
+        if (mostVisibleSection && mostVisibleSection.ratio > 0) {
+          showSectionLinks(mostVisibleSection.section);
+        }
+      },
+      {
+        threshold: [0.2, 0.4, 0.6, 0.8]
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    showSectionLinks(sections[0]);
+  </script>
 </body>
 </html>
