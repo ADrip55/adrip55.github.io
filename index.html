@@ -30,7 +30,8 @@
       margin: 0;
       background: var(--background);
       color: var(--text);
-      font: 16px/1.7 Arial, sans-serif;
+      font: 18px/1.7 Arial, sans-serif;
+      text-align: center;
     }
 
     a {
@@ -38,7 +39,7 @@
     }
 
     .container {
-      width: min(900px, calc(100% - 40px));
+      width: min(1000px, calc(100% - 40px));
       margin: 0 auto;
     }
 
@@ -49,7 +50,7 @@
       right: 0;
       left: 0;
       padding: 16px 0;
-      background: rgb(247 248 252 / 92%);
+      background: rgb(247 248 252 / 94%);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(10px);
     }
@@ -63,13 +64,14 @@
 
     .logo {
       color: var(--text);
+      font-size: 1.1rem;
       font-weight: 700;
       text-decoration: none;
     }
 
     .header-label {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     .page-section {
@@ -77,7 +79,7 @@
       min-height: 100vh;
       min-height: 100svh;
       align-items: center;
-      padding: 140px 0 120px;
+      padding: 145px 0 125px;
       scroll-snap-align: start;
       scroll-snap-stop: always;
     }
@@ -87,39 +89,43 @@
     }
 
     .hero {
-      padding: 44px;
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 58px 46px;
       background: linear-gradient(135deg, #eeedff, #fff);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 28px;
+      box-shadow: 0 14px 40px rgb(32 36 58 / 7%);
     }
 
     .eyebrow {
       color: var(--accent);
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
     h1 {
-      margin: 10px 0;
-      font-size: clamp(2.4rem, 7vw, 4rem);
+      margin: 14px 0;
+      font-size: clamp(3rem, 8vw, 5rem);
       line-height: 1.1;
       letter-spacing: -0.05em;
     }
 
     .intro {
-      max-width: 650px;
+      max-width: 720px;
+      margin: 18px auto;
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
     }
 
     .button {
       display: inline-block;
-      margin-top: 14px;
-      padding: 11px 18px;
+      margin-top: 18px;
+      padding: 13px 22px;
       background: var(--accent);
-      border-radius: 10px;
+      border-radius: 12px;
       color: white;
       font-weight: 700;
       text-decoration: none;
@@ -130,35 +136,42 @@
     }
 
     h2 {
-      margin: 0 0 16px;
-      font-size: 1.9rem;
+      margin: 0 0 22px;
+      font-size: clamp(2.2rem, 5vw, 3rem);
       letter-spacing: -0.03em;
     }
 
-    .section-copy {
-      color: var(--muted);
+    h3 {
+      font-size: 1.3rem;
     }
 
-    .projects {
+    .section-copy {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
     }
 
     .card {
-      padding: 22px;
+      padding: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 8px 30px rgb(32 36 58 / 5%);
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgb(32 36 58 / 6%);
     }
 
     .card h3 {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
     }
 
     .card p {
-      margin: 0 0 12px;
+      margin: 0 0 16px;
       color: var(--muted);
     }
 
@@ -166,36 +179,86 @@
       font-weight: 700;
     }
 
+    .project-group-heading {
+      margin: 32px 0 18px;
+      color: var(--text);
+      font-size: 1.5rem;
+    }
+
+    .progress-card {
+      width: min(720px, 100%);
+      margin: 0 auto;
+    }
+
     .status {
       display: inline-block;
       margin-top: 8px !important;
-      padding: 4px 10px;
+      padding: 6px 14px;
       background: #eeedff;
       border-radius: 999px;
       color: var(--accent) !important;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 700;
     }
 
     .focus-list {
-      padding-left: 22px;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0;
       color: var(--muted);
+      list-style-position: inside;
+      font-size: 1.1rem;
+    }
+
+    .focus-list li {
+      margin: 8px 0;
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 30px;
     }
 
     .contact-link {
-      display: inline-block;
-      padding: 12px 18px;
+      display: flex;
+      width: 180px;
+      min-height: 150px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgb(32 36 58 / 6%);
+      color: var(--text);
       font-weight: 700;
       text-decoration: none;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .contact-logo {
+      width: 135px;
+      height: 76px;
+      object-fit: contain;
+    }
+
+    .contact-email-logo {
+      width: 76px;
+    }
+
+    footer {
+      margin-top: 38px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
     .context-nav {
@@ -203,7 +266,7 @@
       z-index: 20;
       left: 50%;
       display: flex;
-      width: min(900px, calc(100% - 28px));
+      width: min(1000px, calc(100% - 28px));
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
@@ -223,13 +286,13 @@
     }
 
     .context-link {
-      padding: 9px 15px;
+      padding: 10px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
       box-shadow: 0 5px 18px rgb(32 36 58 / 10%);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
       text-decoration: none;
     }
@@ -241,15 +304,9 @@
       color: white;
     }
 
-    footer {
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
       .container {
-        width: min(900px, calc(100% - 28px));
+        width: calc(100% - 28px);
       }
 
       .page-section {
@@ -257,11 +314,15 @@
       }
 
       .hero {
-        padding: 28px 22px;
+        padding: 38px 22px;
       }
 
       .header-label {
         font-size: 0.8rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
       }
 
       .context-nav-top {
@@ -326,7 +387,9 @@
       <div class="container section-inner">
         <h2>Projects</h2>
 
-        <div class="projects">
+        <h3 class="project-group-heading">Previous Projects</h3>
+
+        <div class="projects-grid">
           <article class="card">
             <h3>Cancer Diagnosis Classification</h3>
             <p>
@@ -369,18 +432,20 @@
               View the notebook in Colab
             </a>
           </article>
-
-          <article class="card">
-            <h3>JCOD Data Integration Prototype</h3>
-            <p>
-              Working with a team to design a data integration prototype for
-              the JCOD Care Management System. The project documents how
-              Dataverse, Power Automate, and Azure Functions could move referral
-              information between system components.
-            </p>
-            <p class="status">In progress</p>
-          </article>
         </div>
+
+        <h3 class="project-group-heading">In Progress</h3>
+
+        <article class="card progress-card">
+          <h3>JCOD Data Integration Prototype</h3>
+          <p>
+            Working with a team to design a data integration prototype for the
+            JCOD Care Management System. The project documents how Dataverse,
+            Power Automate, and Azure Functions could move referral information
+            between system components.
+          </p>
+          <p class="status">In progress</p>
+        </article>
       </div>
     </section>
 
@@ -420,10 +485,24 @@
         <div class="contact-links">
           <a
             class="contact-link"
+            href="mailto:ngohoward1@gmail.com">
+            <img
+              class="contact-logo contact-email-logo"
+              src="OIP.webp"
+              alt="Gmail logo">
+            <span>Email</span>
+          </a>
+
+          <a
+            class="contact-link"
             href="https://www.linkedin.com/in/howard-ngo-040465458/"
             target="_blank"
             rel="noopener noreferrer">
-            LinkedIn
+            <img
+              class="contact-logo"
+              src="OIP(1).webp"
+              alt="LinkedIn logo">
+            <span>LinkedIn</span>
           </a>
 
           <a
@@ -431,7 +510,11 @@
             href="https://github.com/ADrip55"
             target="_blank"
             rel="noopener noreferrer">
-            GitHub
+            <img
+              class="contact-logo"
+              src="OIP(2).webp"
+              alt="GitHub logo">
+            <span>GitHub</span>
           </a>
         </div>
 
