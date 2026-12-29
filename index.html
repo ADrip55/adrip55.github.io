@@ -164,14 +164,8 @@
       font-size: 1.3rem;
     }
 
-    .section-copy {
-      max-width: 760px;
-      margin: 0 auto 24px;
-      color: var(--muted);
-      font-size: 1.15rem;
-    }
-
-    .projects-grid {
+    .projects-grid,
+    .leadership-grid {
       display: grid;
       width: min(990px, 100%);
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -180,16 +174,22 @@
       padding: 0 12px;
     }
 
+    .leadership-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .card {
       padding: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--accent);
       box-shadow: 7px 7px 0 rgb(21 38 61 / 7%);
+      text-align: left;
     }
 
     .card h3 {
       margin: 0 0 14px;
+      text-align: center;
     }
 
     .card p {
@@ -198,6 +198,8 @@
     }
 
     .card a {
+      display: inline-block;
+      margin-top: 8px;
       font-weight: 700;
     }
 
@@ -228,10 +230,18 @@
       margin: 0 auto;
       padding: 36px;
       border-top-color: var(--bright);
+      text-align: center;
     }
 
     .interest-card h3 {
       margin-top: 24px;
+    }
+
+    .section-copy {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.15rem;
     }
 
     .focus-list {
@@ -292,6 +302,7 @@
       margin-top: 38px;
       color: var(--muted);
       font-size: 0.9rem;
+      text-align: center;
     }
 
     .context-nav {
@@ -340,6 +351,11 @@
       .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .leadership-grid {
+        grid-template-columns: 1fr;
+        width: min(760px, 100%);
+      }
     }
 
     @media (max-width: 650px) {
@@ -359,13 +375,15 @@
         font-size: 0.72rem;
       }
 
-      .projects-grid {
+      .projects-grid,
+      .leadership-grid {
         width: 100%;
         grid-template-columns: 1fr;
         padding: 0 8px;
       }
 
-      .card {
+      .card,
+      .interest-card {
         padding: 24px;
       }
 
@@ -506,7 +524,52 @@
       </div>
     </section>
 
-    <section class="page-section" id="focus" data-nav="Focus">
+    <section class="page-section" id="leadership" data-nav="Leadership Roles">
+      <div class="container section-inner">
+        <h2>Leadership Roles</h2>
+
+        <div class="leadership-grid">
+          <article class="card">
+            <h3>Game Development Final Project</h3>
+            <p>
+              In my game development class, our three-person group had six
+              months to make a game for the final project. After I had been busy
+              with other responsibilities for several months, I checked our
+              shared work and saw that the project had not moved forward much.
+              I wanted to find out whether we were continuing and organize the
+              remaining work.
+            </p>
+            <p>
+              I messaged the group on Discord, gave one unresponsive member a
+              week to reply, and then followed up directly. I spoke with the
+              professor and coordinated with the teammate who was contributing:
+              they handled scripts and core code, while I took responsibility
+              for level design, asset management, my own work, and unassigned
+              tasks. This gave us a clear division of the remaining work.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Human-Centered Computing Group Project</h3>
+            <p>
+              In my Human-Centered Computing class, our group had several
+              assignments and a final presentation. One teammate was unable to
+              participate consistently, so I wanted to help the group finish
+              while being considerate of their circumstances.
+            </p>
+            <p>
+              I took on the unfinished tasks alongside my own work, kept the
+              teacher informed, and asked them to consider the teammate's
+              situation during peer evaluation. Our group completed the
+              assignments and final presentation. I learned to balance
+              accountability with empathy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="focus" data-nav="Interests">
       <div class="container section-inner">
         <h2>Interests</h2>
 
