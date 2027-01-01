@@ -216,6 +216,142 @@
       border-top-color: var(--bright);
     }
 
+    .project-slider {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .project-track {
+      display: flex;
+      width: 200%;
+      transform: translateX(0);
+      transition: transform 620ms cubic-bezier(0.22, 0.75, 0.25, 1);
+      will-change: transform;
+    }
+
+    .project-slider[data-page="jcod"] .project-track {
+      transform: translateX(-50%);
+    }
+
+    .project-slide {
+      flex: 0 0 50%;
+      width: 50%;
+      min-width: 0;
+    }
+
+    .project-progress-button,
+    .progress-back-button {
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .progress-back-button {
+      margin: 0 0 22px;
+      padding: 10px 16px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .progress-back-button:hover {
+      background: #e6f7f3;
+      border-color: var(--bright);
+      color: #08715f;
+    }
+
+    .progress-page-card {
+      width: min(900px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--bright);
+      box-shadow: 7px 7px 0 rgb(21 38 61 / 7%);
+      text-align: left;
+    }
+
+    .progress-page-card > h2,
+    .progress-page-card > .eyebrow {
+      text-align: center;
+    }
+
+    .progress-page-intro {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 18px 14px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .flow-step:not(:last-child)::after {
+      position: absolute;
+      top: 50%;
+      right: -17px;
+      color: var(--bright);
+      content: "→";
+      font-size: 1.25rem;
+      font-weight: 700;
+      transform: translateY(-50%);
+    }
+
+    .flow-step h3 {
+      margin: 8px 0;
+      font-size: 1.05rem;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .flow-number {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .flow-return {
+      margin: 18px 0 24px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--bright);
+      background: #e6f7f3;
+      color: #245d54;
+    }
+
+    .progress-list {
+      margin: 12px 0 0;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .progress-list li { margin: 7px 0; }
+
     .status {
       display: inline-block;
       margin-top: 10px !important;
@@ -396,6 +532,22 @@
         padding: 8px 12px;
         font-size: 0.85rem;
       }
+
+      .progress-page-card { padding: 24px; }
+
+      .flow-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .flow-step:not(:last-child)::after {
+        top: auto;
+        right: auto;
+        bottom: -22px;
+        left: 50%;
+        content: "↓";
+        transform: translateX(-50%);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -407,6 +559,46 @@
       .contact-link {
         transition: none;
       }
+
+      .project-track {
+        transition: none;
+      }
+    }
+
+    html.project-progress-open {
+      overflow: hidden;
+      scroll-snap-type: none;
+    }
+
+    body.project-progress-open {
+      overflow: hidden;
+    }
+
+    body.project-progress-open .context-nav {
+      display: none;
+    }
+
+    body.project-progress-open #projects.page-section {
+      height: 100vh;
+      height: 100svh;
+      min-height: 100svh;
+      padding: 92px 0 24px;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    body.project-progress-open #projects .container.section-inner,
+    body.project-progress-open #projects .project-slider,
+    body.project-progress-open #projects .project-track {
+      height: 100%;
+    }
+
+    body.project-progress-open #projects .project-slide {
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
     }
   </style>
 </head>
@@ -458,75 +650,153 @@
 
     <section class="page-section" id="projects" data-nav="Projects">
       <div class="container section-inner">
-        <h2>Projects</h2>
+        <div class="project-slider" id="project-slider" data-page="overview">
+          <div class="project-track">
+            <div class="project-slide" id="project-overview" aria-hidden="false">
+              <h2>Projects</h2>
 
-        <div class="projects-grid">
-          <article class="card">
-            <h3>Cancer Diagnosis Classification</h3>
-            <p>
-              In a data science assignment, I worked with a cancer dataset
-              containing nine numerical features and a binary diagnosis label.
-              I needed to compare Decision Tree, Random Forest, and bagging
-              classifiers. I used Python, pandas, and scikit-learn, and built
-              a 19-tree bagging classifier. I then compared the models using
-              their test-set accuracy.
-            </p>
-            <a
-              href="https://github.com/ADrip55/ADrip55.github.io/blob/main/cancerdata.ipynb"
-              target="_blank"
-              rel="noopener noreferrer">
-              View the Jupyter notebook
-            </a>
-          </article>
+              <div class="projects-grid">
+                <article class="card">
+                  <h3>Cancer Diagnosis Classification</h3>
+                  <p>
+                    In a data science assignment, I worked with a cancer dataset
+                    containing nine numerical features and a binary diagnosis label.
+                    I needed to compare Decision Tree, Random Forest, and bagging
+                    classifiers. I used Python, pandas, and scikit-learn, and built
+                    a 19-tree bagging classifier. I then compared the models using
+                    their test-set accuracy.
+                  </p>
+                  <a
+                    href="https://github.com/ADrip55/ADrip55.github.io/blob/main/cancerdata.ipynb"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View the Jupyter notebook
+                  </a>
+                </article>
 
-          <article class="card">
-            <h3>Diabetes Health Indicators</h3>
-            <p>
-              For a diabetes prediction project, I worked with survey health
-              indicators and three outcome classes. I wanted to see whether
-              survey responses could help predict diabetes status. I prepared
-              the data, trained a multiclass logistic regression model, and
-              compared it with a baseline that always predicted no diabetes.
-              I compared accuracy and diabetes-class recall between the models.
-            </p>
-            <a
-              href="https://github.com/ADrip55/ADrip55.github.io/blob/main/Diabetes_Health_Indicators_Dataset.ipynb"
-              target="_blank"
-              rel="noopener noreferrer">
-              View the Jupyter notebook
-            </a>
-          </article>
+                <article class="card">
+                  <h3>Diabetes Health Indicators</h3>
+                  <p>
+                    For a diabetes prediction project, I worked with survey health
+                    indicators and three outcome classes. I wanted to see whether
+                    survey responses could help predict diabetes status. I prepared
+                    the data, trained a multiclass logistic regression model, and
+                    compared it with a baseline that always predicted no diabetes.
+                    I compared accuracy and diabetes-class recall between the models.
+                  </p>
+                  <a
+                    href="https://github.com/ADrip55/ADrip55.github.io/blob/main/Diabetes_Health_Indicators_Dataset.ipynb"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View the Jupyter notebook
+                  </a>
+                </article>
 
-          <article class="card">
-            <h3>Colab Notebook Project</h3>
-            <p>
-              This project is documented in a Google Colab notebook. The
-              notebook contains the task, code, and project work, and is linked
-              here so it can be reviewed.
-            </p>
-            <a
-              href="https://colab.research.google.com/drive/1P75hnTeBbMXOrKlipHcqwYyeXm-haeXx"
-              target="_blank"
-              rel="noopener noreferrer">
-              View the notebook in Colab
-            </a>
-          </article>
+                <article class="card">
+                  <h3>Colab Notebook Project</h3>
+                  <p>
+                    This project is documented in a Google Colab notebook. The
+                    notebook contains the task, code, and project work, and is linked
+                    here so it can be reviewed.
+                  </p>
+                  <a
+                    href="https://colab.research.google.com/drive/1P75hnTeBbMXOrKlipHcqwYyeXm-haeXx"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View the notebook in Colab
+                  </a>
+                </article>
+              </div>
+
+              <h3 class="project-group-heading">In Progress</h3>
+
+              <article class="card progress-card">
+                <h3>JCOD Data Integration Prototype</h3>
+                <p>
+                  In a team project for the JCOD Care Management System, we are
+                  designing a data integration prototype. My work involves helping
+                  document how referral information could move between system
+                  components, including Dataverse, Power Automate, and Azure
+                  Functions. The prototype design and documentation are still
+                  in progress.
+                </p>
+                <p class="status">In progress</p>
+                <button
+                  class="button project-progress-button"
+                  type="button"
+                  id="open-jcod-progress"
+                  aria-controls="jcod-progress-view"
+                  aria-expanded="false">
+                  Progress So Far →
+                </button>
+              </article>
+            </div>
+
+            <div
+              class="project-slide"
+              id="jcod-progress-view"
+              aria-hidden="true"
+              inert>
+              <article class="progress-page-card">
+                <button
+                  class="progress-back-button"
+                  type="button"
+                  id="back-to-projects">
+                  ← Back to Projects
+                </button>
+
+                <p class="eyebrow">JCOD Data Integration Prototype</p>
+                <h2 id="jcod-progress-heading" tabindex="-1">Progress So Far</h2>
+                <p class="progress-page-intro">
+                  The current work is documenting how referral information moves
+                  through the prototype and how the response updates its record.
+                </p>
+
+                <h3>Prototype data flow</h3>
+                <ol class="flow-grid" aria-label="JCOD prototype data flow">
+                  <li class="flow-step">
+                    <span class="flow-number">1</span>
+                    <h3>Dataverse</h3>
+                    <p>Stores the relevant case, assessment, and referral records.</p>
+                  </li>
+                  <li class="flow-step">
+                    <span class="flow-number">2</span>
+                    <h3>Power Automate</h3>
+                    <p>Retrieves confirmed referrals and starts the integration handoff.</p>
+                  </li>
+                  <li class="flow-step">
+                    <span class="flow-number">3</span>
+                    <h3>Azure Functions</h3>
+                    <p>Formats referral details as JSON and sends the request.</p>
+                  </li>
+                  <li class="flow-step">
+                    <span class="flow-number">4</span>
+                    <h3>Receiving endpoint</h3>
+                    <p>Receives the request and returns a confirmation response.</p>
+                  </li>
+                </ol>
+
+                <div class="flow-return">
+                  <strong>Response path:</strong> the response returns through the
+                  integration workflow and updates the related referral record in
+                  Dataverse.
+                </div>
+
+                <h3>Work documented so far</h3>
+                <ul class="progress-list">
+                  <li>Outlined the handoffs between Dataverse, Power Automate, Azure Functions, and the receiving endpoint.</li>
+                  <li>Documented the response path and referral-record update.</li>
+                  <li>Scoped prototype planning to synthetic or de-identified information.</li>
+                </ul>
+                <p class="status">In progress</p>
+                <p class="progress-page-intro">
+                  Live API integration remains pending the required authorization,
+                  credentials, and interface validation.
+                </p>
+              </article>
+            </div>
+          </div>
         </div>
-
-        <h3 class="project-group-heading">In Progress</h3>
-
-        <article class="card progress-card">
-          <h3>JCOD Data Integration Prototype</h3>
-          <p>
-            In a team project for the JCOD Care Management System, we are
-            designing a data integration prototype. My work involves helping
-            document how referral information could move between system
-            components, including Dataverse, Power Automate, and Azure
-            Functions. The prototype design and documentation are still
-            in progress.
-          </p>
-          <p class="status">In progress</p>
-        </article>
       </div>
     </section>
 
@@ -539,21 +809,23 @@
             <h3>Game Development Final Project</h3>
             <p>
               In my game development class, our three-person group had six
-              months to make a game for the final project. After I had been busy
-              with other responsibilities for several months, with the professor's approval, I checked our
-              shared work and saw that the project had no progress at all.
-              I wanted to find out whether we were continuing and organize the
-              remaining work.
+              months to make a game for the final project. After several months
+              of other responsibilities, I checked our shared work with the
+              professor's approval and saw that the repository and final project
+              were still blank. I wanted to find out whether we were continuing
+              and organize the remaining work.
             </p>
             <p>
               I messaged the group on Discord, gave one unresponsive member a
               week to reply, and then followed up directly. I spoke with the
               professor and coordinated with the teammate who was contributing.
               They handled scripts and core code, while I took responsibility
-              for level design, asset management, and other unassigned tasks.
-              This gave us a clear division of the remaining work.
+              for level design, asset management, and work that had not been
+              completed. This gave us a clear division of the remaining work.
             </p>
           </article>
+
+
         </div>
       </div>
     </section>
@@ -573,7 +845,7 @@
           <h3>Skills and areas I’m developing</h3>
 
           <ul class="focus-list">
-            <li>Github</li>
+            <li>GitHub</li>
             <li>Python programming and working with datasets</li>
             <li>SQL and relational database concepts</li>
             <li>Data quality and data validation</li>
@@ -637,6 +909,44 @@
   </main>
 
   <script>
+    const projectSlider = document.getElementById("project-slider");
+    const projectOverview = document.getElementById("project-overview");
+    const jcodProgressView = document.getElementById("jcod-progress-view");
+    const openJcodProgress = document.getElementById("open-jcod-progress");
+    const backToProjects = document.getElementById("back-to-projects");
+    const jcodProgressHeading = document.getElementById("jcod-progress-heading");
+
+    function showJcodProgress(showProgress) {
+      projectSlider.dataset.page = showProgress ? "jcod" : "overview";
+      document.documentElement.classList.toggle(
+        "project-progress-open",
+        showProgress
+      );
+      document.body.classList.toggle("project-progress-open", showProgress);
+      projectOverview.inert = showProgress;
+      projectOverview.setAttribute("aria-hidden", String(showProgress));
+      jcodProgressView.inert = !showProgress;
+      jcodProgressView.setAttribute("aria-hidden", String(!showProgress));
+      openJcodProgress.setAttribute("aria-expanded", String(showProgress));
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      window.setTimeout(
+        () => (showProgress ? jcodProgressHeading : openJcodProgress).focus(),
+        showProgress && !reducedMotion ? 650 : 0
+      );
+    }
+
+    openJcodProgress.addEventListener("click", () => showJcodProgress(true));
+    backToProjects.addEventListener("click", () => showJcodProgress(false));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && projectSlider.dataset.page === "jcod") {
+        showJcodProgress(false);
+      }
+    });
+
     const sections = Array.from(
       document.querySelectorAll(".page-section")
     );
