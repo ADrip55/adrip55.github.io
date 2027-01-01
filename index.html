@@ -912,6 +912,7 @@
   </main>
 
   <script>
+    const projectsSection = document.getElementById("projects");
     const projectSlider = document.getElementById("project-slider");
     const projectOverview = document.getElementById("project-overview");
     const jcodProgressView = document.getElementById("jcod-progress-view");
@@ -920,6 +921,15 @@
     const jcodProgressHeading = document.getElementById("jcod-progress-heading");
 
     function showJcodProgress(showProgress) {
+      if (showProgress) {
+        const sectionTop =
+          projectsSection.getBoundingClientRect().top + window.scrollY;
+        document.documentElement.style.scrollBehavior = "auto";
+        window.scrollTo({ top: sectionTop, left: 0, behavior: "auto" });
+      } else {
+        document.documentElement.style.scrollBehavior = "";
+      }
+
       projectSlider.dataset.page = showProgress ? "jcod" : "overview";
       document.documentElement.classList.toggle(
         "project-progress-open",
